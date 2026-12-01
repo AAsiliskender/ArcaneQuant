@@ -5,7 +5,7 @@
 import pytest
 
 # My packages
-from arcanequant import DataManifest, DropKeysQuery, SetKeysQuery
+from arcanequant import DropKeysQuery, SetKeysQuery
 
 ################ TEST QUERY AND EXPECTED RESULTS ###############
 ### Primary key

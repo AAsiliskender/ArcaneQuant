@@ -6,9 +6,8 @@ import sqlalchemy
 from .data_manifest_manager import DataManifest
 
 
-class SQLManager():
+class SQLManager:
     """Placeholder class for package-level structure or future use."""
-    pass
 
 
 # Functions in this file:
@@ -90,7 +89,6 @@ def SQLSetup(connEngine: sqlalchemy.engine, new = True):
     SetKeysQuery('metaTable', ('TickerID','4. Interval'), 'foreign', ref = ('manifestTable',['TickerID','Interval']), engine = connEngine)
 
     # Can set extra indexes here (hour, or year etc.)
-    return
 
 # Establish database by creating necessary tables/columns.
 def SQLEstablish(engine: sqlalchemy.engine):
@@ -297,8 +295,6 @@ def SQLEstablish(engine: sqlalchemy.engine):
     # columns in the manifestTable, here it has no month cols (as its a new manifestTable), but reusing this
     # should add the new columns
     ExecuteSQL(viewsquery, engine)
-    
-    return
 
 # Repair SQL table/keys/data
 def SQLRepair(dataManifest: DataManifest = None, connEngine: sqlalchemy.engine = None, deepRepair = False, dataRepair = True, echo = False):
@@ -359,9 +355,6 @@ def SQLRepair(dataManifest: DataManifest = None, connEngine: sqlalchemy.engine =
             print('Repairing SQL data using directly stored data: {mode} sync mode.'.format(mode = "Full" if deepRepair else "Fast"))
             SQLSync(dataManifest, not deepRepair, echo)
             print('Data repair complete.')
-
-    
-    return
 
 # Saves data into SQL in upsert. (Of Manifest data or Market data)
 def SQLSave(saveDF: pd.DataFrame, engine: sqlalchemy.engine, saveTable: str, ignore_index = True, echo = False):
@@ -470,7 +463,7 @@ def SQLSave(saveDF: pd.DataFrame, engine: sqlalchemy.engine, saveTable: str, ign
             print('Adding new columns to manifestTable')
             print(queryAddCol)
         
-        if not len(newCol) == 0: # If new columns to add
+        if len(newCol) != 0: # If new columns to add
             ExecuteSQL(queryAddCol, engine)
 
         # Whenever saving manifest, update the view after to reflect the new cols (not necessary but good practice,
@@ -499,7 +492,6 @@ def SQLSave(saveDF: pd.DataFrame, engine: sqlalchemy.engine, saveTable: str, ign
     
     if echo: print(f'Upserting data into table "{saveTable}" in SQL...')
     saveDF.to_sql(saveTable, engine, if_exists='append', index = False, method = postgres_upsert, chunksize = 1000000) # Can optimise chunksize if needed
-    return
 
 # Sync SQL data by saving from direct storage to SQL form
 def SQLSync(dataManifest: DataManifest, fastSync = False, echo = False):
@@ -588,8 +580,6 @@ def SQLSync(dataManifest: DataManifest, fastSync = False, echo = False):
     # No need to preprocess DataManifest before saving to SQL
     SQLSave(dataManifest.DF, dataManifest.SQLengine, 'manifestTable', echo = echo)
 
-    return
-
 # Clear all row data in SQL (excluding precomputed tables like date/time)
 def SQLClear(connEngine: sqlalchemy.engine, echo = False):
     """
@@ -606,9 +596,7 @@ def SQLClear(connEngine: sqlalchemy.engine, echo = False):
     DELETE FROM "manifestTable";
     DELETE FROM "tickerTable";
     '''
-
     ExecuteSQL(delQuery, connEngine)
-    return
 
 # Wipes all data and tables from database, unsafe for SQL users unless saved elsewhere
 def SQLNuke(connEngine: sqlalchemy.engine, ignoreWarn = False):
@@ -645,7 +633,6 @@ def SQLNuke(connEngine: sqlalchemy.engine, ignoreWarn = False):
     END $$;
     """
     ExecuteSQL(nukeQuery,connEngine)
-    return
 
 # Provide (or execute) query for setting key(s) for a table (after dropping existing one first) # 
 def SetKeysQuery(tableName, keys: str | Iterable[str], kType = 'primary', ref: tuple[str,Iterable[str]] | Iterable[Iterable[str]] = None, engine: sqlalchemy.engine = None, echo = False):
@@ -984,8 +971,15 @@ def DropKeysQuery(tableName, keys: str | Iterable[str] = None, kType = 'primary'
         
         # Concatenate each reference set change into one set of queries (multiple composite keys)
         # This scenario: Match all given keys to all given refCols in each refTable
-        elif (    all((    isinstance(refset[0],str)    and    all(isinstance(val, str) for val in refset[1])
-                       and    len(refset) == 2 ) for refset in ref)    and    all(len(refset[1]) == len(keys) for refset in ref)    ):
+        elif (
+            all((
+                isinstance(refset[0],str) and all(isinstance(val, str) for val in refset[1]) and
+                    len(refset) == 2
+                ) for refset in ref
+            )
+            and
+            all(len(refset[1]) == len(keys) for refset in ref)
+            ):
             if echo: print(f'Setting multiple composite Foreign Keys for table {tableName} using references')
 
             keylistname = ""

@@ -39,7 +39,7 @@ class TestClass:
 # Test assets variable (test works on one source like assets, it will work in the others)
 test_assets = {
     "testdf":pd.DataFrame(data=[[1,0,0,0,1,1,0],[10,-45,13,234,91,63,23],["testval","min","axs","as","night","asqweq","a"]],columns=['c1','c2','c3','c4','c5','c6','c7'], index=['aa','bb','cc']),
-    "params":{'p1':0, 'p2':True, 'p3':round, 'p4':[2,65], 'p5':range(0,5), 'p6': abs, ('p1','p2'):-11},
+    "params":{'p1':0, 'p2':True, 'p3':round, 'p4':[2,65], 'p5':range(5), 'p6': abs, ('p1','p2'):-11},
     'fct1': round,
     'ser': pd.Series(data=[1,0,10,-20,50], index=['a','b','c','d',5]),
     'listvals': [99,-11,1000,-123],
@@ -375,8 +375,8 @@ refResolveExpected = {
     'DV': True,
     'DTV': -11,
     'DTD': {'p1':0, 'p3':round, 'p4':[2,65]},
-    'DLDs': {'p1':0, 'p5':range(0,5), 'p6': abs, ('p1','p2'):-11},
-    'DLDi': {'p2':True, 'p5':range(0,5)},
+    'DLDs': {'p1':0, 'p5':range(5), 'p6': abs, ('p1','p2'):-11},
+    'DLDi': {'p2':True, 'p5':range(5)},
 
     ### Test and Assertions for ordered Iterables (list, tuple, range)
     'LV': 1000,

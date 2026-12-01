@@ -6,7 +6,7 @@ import pandas as pd
 import requests
 import sqlalchemy.engine
 
-from .data_manifest_manager import DataManifest
+from arcanequant.quantlib.data_manifest_manager import DataManifest
 
 
 # Placeholder class for file name and package importing
@@ -66,8 +66,8 @@ def DownloadIntraday(tickers: Iterable[str], intervals: Iterable[int], months: I
     if saveMode.lower() not in ['database', 'direct', 'both']:
         raise ValueError('You must specify a valid save mode - (SQL) database, direct (to .csv file) or both')
 
-    from .DataManifestManager import DataManifest
-    from .SQLManager import SQLSave, DFtoSQLFormat
+    from arcanequant.quantlib.data_manifest_manager import DataManifest
+    from arcanequant.quantlib.sql_manager import DFtoSQLFormat, SQLSave
 
     # Word of warning to user if using 'both' as can only load one DataManifest
     if saveMode.lower() == 'both':
@@ -150,7 +150,7 @@ def DownloadIntraday(tickers: Iterable[str], intervals: Iterable[int], months: I
                     # Now we decide to request/update the data from the API (or not)
                     if update:
                         # Taking direct data using Alphavantage's API of intraday (and can even do daily values)
-                        alphaURL = rf"https://www.alphavantage.co/query?function=TIME_SERIES_INTRADAY&symbol={symbol}&interval={interval}min&month={month}&outputsize=full&apikey={APIkey} "
+                        alphaURL = rf"https://www.alphavantage.co/query?function=TIME_SERIES_INTRADAY&symbol={symbol}&interval={interval}min&month={month}&outputsize=full&apikey={APIkey}"
                         if verbose: print(alphaURL)
                         
                         # Requesting data from url
@@ -203,7 +203,6 @@ def DownloadIntraday(tickers: Iterable[str], intervals: Iterable[int], months: I
                             metaSQLDF = DFtoSQLFormat(metaDF, dfType = "meta", dataContext = month)
                             # Save into SQL
                             SQLSave(saveDF = metaSQLDF, engine = dataManifest.SQLengine, saveTable = "metaTable", ignore_index = True, echo = False)
-                            pass
 
                         if saveMode.lower() in ['direct', 'both']:
                             try:
@@ -252,10 +251,9 @@ def DownloadIntraday(tickers: Iterable[str], intervals: Iterable[int], months: I
                         elif saveMode.lower() == 'both':
                             dataManifest.saveManifest(savePath = savePath, saveTo = 'both', echo = verbose)
                         
-                    
+
     print('Current Manifest:')
     print(dataManifest.DF)
-    return
 
 
 def ExtractData(targetData: str, start, end, manifest: DataManifest = DataManifest(), postProcess = True, fromSQL = False, convertDatetime = False, condition = None, **filters) -> pd.DataFrame:
@@ -333,12 +331,13 @@ def ExtractData(targetData: str, start, end, manifest: DataManifest = DataManife
 
     resultDF = pd.DataFrame()
     
-    from .SQLManager import SQLtoDFFormat, ExecuteSQL
+    from arcanequant.quantlib.sql_manager import ExecuteSQL, SQLtoDFFormat
 
     # The method for acquiring market data and manifest data are different, method for filtering for time period is also different for each (SQL vs DataManifest) method
     if fromSQL: # If extracting from SQL
         if 'market' in targetData.lower() or 'stock' in targetData.lower(): # Getting market data
-            resultDF = pd.read_sql(f'SELECT * FROM "stockData" WHERE "DateTime" BETWEEN \'{str(startDT)}\' AND \'{str(endDT)}\';', manifest.SQLengine)#, index_col = ['Ticker','Interval'])
+            # !s is a to string conversion flag  (slightly faster than str())
+            resultDF = pd.read_sql(f'SELECT * FROM "stockData" WHERE "DateTime" BETWEEN \'{startDT!s}\' AND \'{endDT!s}\';', manifest.SQLengine)#, index_col = ['Ticker','Interval'])
             resultDF.drop(columns=['Nominal'], inplace = True) # Drop nominal (for now)
 
         elif 'comp' in targetData.lower() and 'manifest' in targetData.lower(): # Getting compressed manifest data

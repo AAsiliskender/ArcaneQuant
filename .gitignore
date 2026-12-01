@@ -8,6 +8,14 @@ SQLlogin.env
 .venv/
 *.egg-info/
 
+### Documents that are ignored
+# Reports
+/ArcaneQuant Reporting/*
+
+# Local documentation outside the shared agent guides
+/docs/*
+!/docs/agents/
+
 # Databases or notebooks
 *.db
 *.ipynb_checkpoints/
