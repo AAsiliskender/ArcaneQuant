@@ -436,7 +436,7 @@ class DataManifest():
                     print(f"An error occurred, skipping connection engine creation: {e}")
                     
             if not skipEngine: # Run if engine already exists or just created 
-                from quantlib.sql_manager import SQLSave
+                from arcanequant.quantlib.sql_manager import SQLSave
                 SQLSave(self.DF, self.SQLengine, 'manifestTable', ignore_index = True, echo = False)
                 if echo: print('Saved to SQL successfully')
 
@@ -468,7 +468,7 @@ class DataManifest():
             
             self.DF = pd.read_sql('SELECT * FROM "manifestData";', self.SQLengine, index_col=['Ticker','Interval'])
 
-            from quantlib.sql_manager import SQLtoDFFormat
+            from arcanequant.quantlib.sql_manager import SQLtoDFFormat
             self.DF = SQLtoDFFormat(self.DF, 'manifest', raiseError=False)
 
             return

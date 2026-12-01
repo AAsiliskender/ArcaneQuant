@@ -5,6 +5,7 @@
     > Tags the version introduced by a merged pull request at its merge commit, even after the base branch advances.
     > Added tests for retrying publication, verifying an existing signed tag and rejecting a conflicting remote tag.
 - Fixed imports in DownloadIntraday, ExtractData and DataManifest.loadData_fromsql to use the installed arcanequant package. Removed a trailing space from the Alpha Vantage request URL.
+- Fixed SQL imports in DataManifest.saveManifest and DataManifest.loadManifest. Updated the desktop backend to import its data and SQL helpers through arcanequant.quantlib.
 - Added a notebook example that reads October 2025 NVDA one-minute bars from CSV and displays them in chronological order.
 - Removed ModelManager_old.py, the superseded model engine implementation.
 - Added contributor and planning guides, backend developer and architecture QA role instructions, and a v0.7.1 architecture and data-flow snapshot in Markdown and PowerPoint.
