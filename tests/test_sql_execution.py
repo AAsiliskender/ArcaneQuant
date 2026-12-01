@@ -28,7 +28,7 @@ from arcanequant import DataManifest, DropKeysQuery, ExecuteSQL, SetKeysQuery
 # get output, and once separately by using pandas.
 
 ################ TEST QUERY AND EXPECTED RESULTS ###############
-testquery = f"""
+testquery = """
                     CREATE TABLE \"testTable1\" (
                         \"Time\" TIME NOT NULL,
                         \"TimeID\" INT GENERATED ALWAYS AS (
@@ -104,7 +104,7 @@ def setup_SQLtestengine() -> sqlalchemy.engine:
         yield setupManifest.SQLengine
     finally:
         # Teardown
-        teardownquery = f"""
+        teardownquery = """
                             DROP TABLE IF EXISTS \"testTable1\" CASCADE;
                             DROP TABLE IF EXISTS \"testTable2\" CASCADE;
                             DROP TABLE IF EXISTS \"testTable3\" CASCADE;

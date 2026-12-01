@@ -26,7 +26,6 @@ from sqlalchemy import create_engine, text
 # Placeholder class for file name and package importing
 class DataManifestManager():
     """Placeholder class for package-level structure (or possibly also future use)."""
-    pass
 
 
 ##################################
@@ -104,7 +103,8 @@ class DataManifest():
 
     def __repr__(self):
         """Representation of this object. Note that using the outputted string is very long if self.DF exists."""
-        return f'DataManifest(DF={repr(self.DF)}, DFshort={repr(self.DFshort)}, fileName = {self.fileName}, directory = {self.directory}, SQLengine = {repr(self.SQLengine)})'
+        # !r is a repr conversion flag (slightly faster than repr())
+        return f'DataManifest(DF={self.DF!r}, DFshort={self.DFshort!r}, fileName = {self.fileName}, directory = {self.directory}, SQLengine = {self.SQLengine!r})'
 
     def __len__(self):
         if self.DF is None:
@@ -191,7 +191,6 @@ class DataManifest():
                             invalidpoints[0] += 1 # Adding to no. of invalid datapoints
 
         print(f"Number of invalid/tested datapoints in manifest: {invalidpoints[0]}/{invalidpoints[1]}")
-        return
 
     # Method to create and link an SQL connection engine and link to class instance
     def connectSQL(self, dbcred = 'SQLlogin', path: str = ".", echo = True):
@@ -226,7 +225,7 @@ class DataManifest():
         DBNAME=databasename
         """
         # If given path empty or relative (working directory) use basepath (main.py's directory)
-        basePath = Path(".").resolve()
+        basePath = Path.cwd()
         if path in ("", ".", basePath): path = "."
 
         env_path = Path(path) / f"{dbcred}.env" # Environment variables file must be same folder as this code
@@ -251,7 +250,6 @@ class DataManifest():
         self.SQLengine = create_engine(connstring)
         if echo: print(f"Connecting to engine: {self.SQLengine}")
         # Note: Code fails if no/wrong database (OperationalError)
-        return
     
     # Method to reduce manifest (remove completely 0 rows and columns)
     def reduceManifest(self):
@@ -267,7 +265,6 @@ class DataManifest():
         self.DF.dropna(axis=1, how='all', inplace=True)
         
         self.DF.fillna(0, inplace=True)
-        return
 
     # Method to update manifest (adds columns/index rows as necessary)
     def setValue(self, ticker: str, interval: int, month: str, value: int, sort = True):
@@ -295,8 +292,6 @@ class DataManifest():
         if sort: # Sort before updating
             self.DF.sort_values(by=['Ticker','Interval'], inplace=True)
             self.DF.sort_values(by=['Month'], axis=1, inplace=True)
-        
-        return
 
     # Method to load .csv market data based on the path of the class, and inputted parameters (ticker, interval, month).
     def loadData_fromcsv(self, ticker: str, interval: int, month: str, convert_DateTime = False, meta = False, echo = True) -> pd.DataFrame | tuple[pd.DataFrame, pd.DataFrame]:
@@ -359,7 +354,7 @@ class DataManifest():
         - meta - Boolean that outputs the relevant meta data as well (in a tuple alongside the actual stock data as two DataFrames)
         - echo - Boolean that provides more output during execution.
         """
-        from .DataManager import ExtractData
+        from arcanequant.quantlib.data_manager import ExtractData
         if echo: print('Extracting data from SQL database')
 
         sqlDF = ExtractData("stockData", month, month, self, fromSQL = True, postProcess=postProcess, convertDatetime=convert_DateTime, Ticker = ticker, Interval = interval)
@@ -441,11 +436,9 @@ class DataManifest():
                     print(f"An error occurred, skipping connection engine creation: {e}")
                     
             if not skipEngine: # Run if engine already exists or just created 
-                from .SQLManager import SQLSave
+                from quantlib.sql_manager import SQLSave
                 SQLSave(self.DF, self.SQLengine, 'manifestTable', ignore_index = True, echo = False)
                 if echo: print('Saved to SQL successfully')
-        
-        return
 
 
     # Method to load manifest data and convert into Multi-Index DataFrame
@@ -475,7 +468,7 @@ class DataManifest():
             
             self.DF = pd.read_sql('SELECT * FROM "manifestData";', self.SQLengine, index_col=['Ticker','Interval'])
 
-            from .SQLManager import SQLtoDFFormat
+            from quantlib.sql_manager import SQLtoDFFormat
             self.DF = SQLtoDFFormat(self.DF, 'manifest', raiseError=False)
 
             return

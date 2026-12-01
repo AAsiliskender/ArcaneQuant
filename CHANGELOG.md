@@ -1,5 +1,15 @@
 ##### CHANGELOG
 
+## [0.7.2] - 2026-12-01
+- Added post-merge signing and publication of release tags with commitupdate_tag_merged.ps1:
+    > Tags the version introduced by a merged pull request at its merge commit, even after the base branch advances.
+    > Added tests for retrying publication, verifying an existing signed tag and rejecting a conflicting remote tag.
+- Fixed imports in DownloadIntraday, ExtractData and DataManifest.loadData_fromsql to use the installed arcanequant package. Removed a trailing space from the Alpha Vantage request URL.
+- Added a notebook example that reads October 2025 NVDA one-minute bars from CSV and displays them in chronological order.
+- Removed ModelManager_old.py, the superseded model engine implementation.
+- Added contributor and planning guides, backend developer and architecture QA role instructions, and a v0.7.1 architecture and data-flow snapshot in Markdown and PowerPoint.
+- Updated Git ignore rules for ArcaneQuant Reporting and new documentation outside docs/agents.
+
 ## [0.7.1] - 2026-11-27
 - Reworked the PowerShell scripts and Codex skills for version updates:
     > Split commitupdate.ps1 into manual and automatic versions, with corresponding commit-update-manual and commit-update-auto skills.
