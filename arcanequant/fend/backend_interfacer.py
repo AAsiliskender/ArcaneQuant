@@ -17,13 +17,13 @@ from PySide6.QtCore import (
 # Import dependent stuff
 from sqlalchemy import engine
 
-from ..quantlib.data_manager import DownloadIntraday, ExtractData
+from arcanequant.quantlib.data_manager import DownloadIntraday, ExtractData
 
 # Import whole classes
-from ..quantlib.data_manifest_manager import DataManifest
+from arcanequant.quantlib.data_manifest_manager import DataManifest
 
 # Import functions in classes
-from ..quantlib.sql_manager import (
+from arcanequant.quantlib.sql_manager import (
     ExecuteSQL,
     SQLClear,
     SQLEstablish,

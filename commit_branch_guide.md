@@ -48,3 +48,22 @@ You can also supply the inputs directly, with an existing message file **outside
     -Part patch `
     -MessageFile "$env:TEMP\release-notes.txt"
 ```
+
+## Tag the merged release
+
+After merging the version PR on GitHub, run the following with its PR number.
+
+```powershell
+.\commitupdate_tag_merged.ps1 -PullRequest 42
+```
+
+The script defaults to `origin` and `master`. Supply `-Remote` or `-BaseBranch`
+if your branch-publication settings differ. It uses GitHub CLI when available
+and can read public PRs through the GitHub API. Run it from any checkout of the
+repository with your usual signing key and Git push access.
+
+It compares the merged commit with its first parent, signs the increased
+version at that commit, and pushes just that tag. This also works after the
+base branch advances or while you have pending edits. If the push is interrupted,
+rerun with the same PR number. The script verifies and reuses the local signature,
+recognizes a correctly published tag, and stops on a conflicting or unverifiable tag.

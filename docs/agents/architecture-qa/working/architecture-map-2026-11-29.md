@@ -1,0 +1,3 @@
+# Architecture-QA checkpoint
+
+Task `architecture-map-2026-11-29`, 2026-11-29 23:48 UTC. The orchestrator accepted the [snapshot](<../maps/ArcaneQuant Architecture and Data Flow - v0.7.1 - mk1.md>) covering `master` at `f8de27a` plus local edits. Final verification included 200 offline tests, archived fixture and model results, a QML selection through visible cells, mocked full-sync retry, two executable examples and Mermaid rendering. The [task record](../tasks/architecture-map-2026-11-29.md) explains source-traced and live-unverified paths. No outstanding dependency or next implementation step. Ready to close.

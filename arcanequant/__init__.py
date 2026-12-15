@@ -52,7 +52,8 @@ initialise()
 
 # My packages
 # For when 'from arcanequant import *' is used
-__all__ = ["DataManifest",
+__all__ = [
+    "DataManifest",
     "DownloadIntraday", "ExtractData",
     "ModelEngine", "Process", "Pipeline",
     "RegisteredFunction", "SourceInfo",

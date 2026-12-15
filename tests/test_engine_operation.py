@@ -35,7 +35,7 @@ def test_RegisteredFunction_creation(operation: RegisteredFunction):
     try:
         RegisteredFunction(operation)
     except Exception as e:
-        assert False, f"Failed: Creating RegisteredFunction for Callable {operation.__name__}"
+        assert False, f"Failed: Creating RegisteredFunction for Callable {operation.__name__}. Raised exception {e}"
 
 
 ###########################################################################################

@@ -6,12 +6,11 @@ validation and live GitHub behavior are deliberately outside these tests.
 
 import json
 import os
-from pathlib import Path
 import shutil
 import subprocess
+from pathlib import Path
 
 import pytest
-
 
 SCRIPT = Path(__file__).resolve().parents[1] / "commitupdate_branch_auto.ps1"
 GIT = shutil.which("git")

@@ -8,7 +8,7 @@ __all__ = [
     "RegisteredFunction", "SourceInfo",
     "Deferred", "Reference",
     "SQLSetup", "SQLEstablish", "SQLRepair", "SQLSave", "SQLSync", "SQLClear", "SQLNuke", "SetKeysQuery", "DropKeysQuery", "ExecuteSQL", "DFtoSQLFormat", "SQLtoDFFormat",
-    ]
+]
 
 # Relative imports (i.e. from quantlib import DataManifest)
 from .data_manager import DownloadIntraday, ExtractData
